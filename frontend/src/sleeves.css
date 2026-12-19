@@ -1,0 +1,152 @@
+.art {
+    aspect-ratio: 1.26;
+    position: relative;
+    background: #eae8e2;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding-left: 9%;
+    isolation: isolate;
+}
+
+.disc {
+    position: absolute;
+    width: 55%;
+    aspect-ratio: 1;
+    left: 34%;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #eee 1.5%, #ff6232 2% 16%, #181818 16.3% 21%, transparent 22%),
+        conic-gradient(from 28deg, #0000, #ffffff35 10%, #0000 18%, #0005 35%, #fff2 45%, #0000 70%, #fff3 88%, #0000),
+        repeating-radial-gradient(circle, #161616 0 1px, #2b2b2b 1.4px 2px);
+    box-shadow: 1px 5px 8px #2c251e44;
+    transition: transform .35s;
+}
+
+.art .sleeve {
+    width: 63%;
+    box-shadow: 1px 2px 3px #0005, 0 8px 13px #30261430;
+    transition: transform .35s;
+}
+
+.card:hover .disc { transform: translateX(10%) rotate(28deg) }
+.card:hover .art .sleeve { transform: translateX(-3%) }
+
+.sleeve {
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+.sleeve::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, #fff2, transparent 20%, #0001 98%, #fff3),
+                repeating-linear-gradient(15deg, #fffcdf0e 0 1px, #0000000a 1px 2px);
+    box-shadow: inset 1px 0 #fff4, inset 3px 0 #0001;
+}
+
+.type {
+    position: absolute;
+    inset: 6%;
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+    line-height: .96;
+    letter-spacing: -.3cqw;
+}
+
+.type b { font-size: var(--size); letter-spacing: -.055em; font-weight: 900 }
+.type span { font-size: 4.5cqw; font-weight: 650; letter-spacing: .3cqw; margin-top: 2cqw }
+.print, .print i { position: absolute }
+.print { inset: 0 }
+
+.cover0 { --paper: #ff4925; --ink: #fff1cd }
+.cover0 .print {
+    inset: 32% 13% -6%;
+    border-radius: 50%;
+    background: linear-gradient(#24221a 49%, transparent 49%),
+                repeating-linear-gradient(#26231d 0 4cqw, transparent 4cqw 6.5cqw);
+}
+.cover0 .print i:first-child {
+    inset: 14% 30% 46%;
+    background: #ffc256;
+    border-radius: 50%;
+}
+.cover0 .type { text-align: center }
+
+.cover1 { --paper: #083ebd; --ink: #e6ecf1 }
+.cover1 .type { justify-content: flex-end; font-family: Georgia, serif; text-transform: none }
+.cover1 .type b { font-weight: 400; font-size: calc(1.35 * var(--size)); font-style: italic }
+.cover1 .print i { width: 42%; height: 75%; top: -10%; background: #71caec; border-radius: 50%; mix-blend-mode: screen; transform: rotate(30deg) }
+.cover1 i:nth-child(1) { left: -10% }
+.cover1 i:nth-child(2) { left: 15% }
+.cover1 i:nth-child(3) { left: 40% }
+.cover1 i:nth-child(4) { left: 65% }
+.cover1 i:nth-child(n+5) { display: none }
+
+.cover2 { --paper: #f5ca45; --ink: #2e2a1c }
+.cover2 .print {
+    top: 28%;
+    background: radial-gradient(circle at 54% 26%, #ff5525 0 16%, transparent 16.5%),
+                linear-gradient(149deg, transparent 48%, #192e26 48.5% 62%, transparent 62.5%),
+                linear-gradient(38deg, #355745 54%, transparent 54.5%),
+                linear-gradient(156deg, transparent 45%, #f37434 45.5%);
+}
+
+.cover3 { --paper: #c6b7ef; --ink: #241e32 }
+.cover3 .print {
+    inset: 9% -8% 10% 12%;
+    border-radius: 50%;
+    background: repeating-radial-gradient(ellipse at 75% 50%, #201b31 0 1.5cqw, transparent 1.8cqw 3cqw);
+    transform: rotate(-37deg);
+}
+.cover3 .type { justify-content: space-between }
+.cover3 .type b, .cover3 .type span { background: var(--paper); width: fit-content; padding: 1cqw }
+
+.cover4 { --paper: #2a2520; --ink: #fff4d8 }
+.cover4 .print {
+    inset: 29% 0 0;
+    background: conic-gradient(at 25% 35%, #fa6835 90deg, #ffbd52 90deg 180deg, #e4d6bc 180deg 270deg, #0d7860 270deg);
+    background-size: 50% 50%;
+    transform: skewY(-9deg);
+}
+.cover4 .type b { font-style: italic }
+
+.cover5 { --paper: #f7aaba; --ink: #9c2021 }
+.cover5 .print {
+    inset: 4% 12% 20%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(#db2827 0 8deg, transparent 8deg 16deg);
+}
+.cover5 .print i:first-child { inset: 28%; background: #f7d860; border-radius: 50% }
+.cover5 .type { justify-content: end; text-align: center; text-transform: none; font-family: Georgia, serif }
+.cover5 .type b { font-style: italic; font-size: calc(1.4 * var(--size)) }
+
+.cover6 { --paper: #cee3d4; --ink: #122f29 }
+.cover6 .print {
+    top: 33%;
+    background: repeating-radial-gradient(ellipse at 10% 135%, #07574f 0 6cqw, #7dba99 6cqw 10cqw, #e9e9c3 10cqw 12cqw);
+}
+.cover6 .type { align-items: flex-end; text-align: right }
+.cover7 { --paper: #f0dfc8; --ink: #221e1c }
+.cover7 .print {
+    width: 75%;
+    height: 75%;
+    border-radius: 50%;
+    top: 33%;
+    left: 12%;
+    background: repeating-linear-gradient(-30deg, #232121 0 4cqw, #f25425 4cqw 9cqw, #ee9064 9cqw 12cqw);
+}
+.cover7 .type { font-family: Georgia, serif }
+
+@media (prefers-reduced-motion: reduce) {
+    .art .sleeve, .disc { transition: none }
+}
