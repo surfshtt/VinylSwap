@@ -16,7 +16,7 @@ public interface VinylRepository extends JpaRepository<Vinyl, Long> {
             select v from Vinyl v
             where v.listed = true and v.owner <> :username
               and (:genre is null or v.genre = :genre)
-              and locate(lower(:search), lower(concat(v.artist, ' ', v.title))) > 0
+              and locate(:search, lower(concat(v.artist, ' ', v.title))) > 0
             """)
     Page<Vinyl> getCatalog(String username, String search, Genre genre, Pageable pageable);
 

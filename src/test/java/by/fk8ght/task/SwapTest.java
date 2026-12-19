@@ -68,6 +68,13 @@ class SwapTest {
     }
 
     @Test
+    void searchCyrillicWithoutMatchingCase() throws Exception {
+        long id = addVinyl(sender, "Август");
+        mvc.perform(get("/api/vinyl").param("search", login + " АВГУСТ"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.content[0].id").value(id));
+    }
+
+    @Test
     void rejectInvalidRequests() throws Exception {
         postJson("/api/vinyl", sender, "{}").andExpect(status().isBadRequest());
         propose(sender, offered, offered).andExpect(status().isBadRequest());

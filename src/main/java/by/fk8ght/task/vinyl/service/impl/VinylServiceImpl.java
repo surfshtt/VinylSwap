@@ -21,6 +21,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Year;
 import java.util.List;
+import java.util.Locale;
 
 @RequiredArgsConstructor
 @Service
@@ -35,7 +36,7 @@ public class VinylServiceImpl implements VinylService {
             throw new BadRequestException("Проверьте параметры поиска");
         }
         PageRequest pageable = PageRequest.of(page, 12, Sort.Direction.DESC, "id");
-        return repository.getCatalog(username, search.strip(), genre, pageable).map(mapper::toDto);
+        return repository.getCatalog(username, search.strip().toLowerCase(Locale.ROOT), genre, pageable).map(mapper::toDto);
     }
 
     @Override
