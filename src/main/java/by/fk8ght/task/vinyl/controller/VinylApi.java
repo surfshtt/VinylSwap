@@ -23,4 +23,7 @@ public interface VinylApi {
 
     @PostMapping
     ResponseEntity<VinylDTO> saveVinyl(@Valid @RequestBody CreateVinylDTO dto, Principal principal);
+
+    @PatchMapping("/{id}")
+    ResponseEntity<Void> updateListing(@PathVariable long id, @RequestParam boolean listed, Principal principal);
 }

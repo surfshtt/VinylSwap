@@ -1,6 +1,10 @@
 package by.fk8ght.task.vinyl.service.impl;
 
 import by.fk8ght.task.exception.BadRequestException;
+import by.fk8ght.task.exception.ForbiddenException;
+import by.fk8ght.task.exception.NotFoundException;
+import by.fk8ght.task.offer.model.entity.OfferStatus;
+import by.fk8ght.task.offer.repository.OfferRepository;
 import by.fk8ght.task.vinyl.model.dto.CreateVinylDTO;
 import by.fk8ght.task.vinyl.model.dto.VinylDTO;
 import by.fk8ght.task.vinyl.model.entity.Genre;
@@ -22,6 +26,7 @@ import java.util.List;
 @Service
 public class VinylServiceImpl implements VinylService {
     private final VinylRepository repository;
+    private final OfferRepository offerRepository;
     private final VinylMapper mapper;
 
     @Override
@@ -48,5 +53,19 @@ public class VinylServiceImpl implements VinylService {
         vinyl.setArtist(dto.getArtist().strip());
         vinyl.setTitle(dto.getTitle().strip());
         return mapper.toDto(repository.save(vinyl));
+    }
+
+    @Transactional
+    @Override
+    public void updateListing(long id, boolean listed, String username) {
+        Vinyl vinyl = repository.lockByIds(List.of(id)).stream().findFirst()
+                .orElseThrow(() -> new NotFoundException("Пластинка не найдена"));
+        if (!vinyl.getOwner().equals(username)) {
+            throw new ForbiddenException("Это чужая пластинка");
+        }
+        vinyl.setListed(listed);
+        if (!listed) {
+            offerRepository.lockPendingOffers(List.of(id)).forEach(offer -> offer.setStatus(OfferStatus.EXPIRED));
+        }
     }
 }

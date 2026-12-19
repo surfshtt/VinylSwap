@@ -34,4 +34,10 @@ public class VinylController implements VinylApi {
     public ResponseEntity<VinylDTO> saveVinyl(CreateVinylDTO dto, Principal principal) {
         return ResponseEntity.status(HttpStatus.CREATED).body(vinylService.save(dto, principal.getName()));
     }
+
+    @Override
+    public ResponseEntity<Void> updateListing(long id, boolean listed, Principal principal) {
+        vinylService.updateListing(id, listed, principal.getName());
+        return ResponseEntity.noContent().build();
+    }
 }

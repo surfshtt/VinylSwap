@@ -11,4 +11,5 @@ public interface VinylService {
     Page<VinylDTO> getCatalog(String username, String search, Genre genre, int page);
     List<VinylDTO> getCollection(String username);
     VinylDTO save(CreateVinylDTO dto, String username);
+    void updateListing(long id, boolean listed, String username);
 }
